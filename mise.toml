@@ -27,7 +27,7 @@ description = "Build the release binary"
 run = "swift build -c release"
 
 [tasks.build-release]
-description = "Build release binary and rename for distribution (used by CI)"
+description = "Build the release binary and its resource bundles into .build/dist (used by CI)"
 usage = '''
 flag "--arch <arch>" help="Target architecture, e.g. arm64 or x86_64 (empty = host)." default=""
 '''
@@ -48,9 +48,15 @@ if [ "$(uname -s)" = "Linux" ]; then
 fi
 swift build -c release --disable-sandbox $STATIC ${usage_arch:+--arch "$usage_arch"}
 BIN_DIR=$(swift build -c release --show-bin-path --disable-sandbox ${usage_arch:+--arch "$usage_arch"})
-mkdir -p .build/release
-# .build/release is a symlink to the host-arch build dir, so source and destination can be the same file
-[ "$BIN_DIR/assay" -ef ".build/release/$BIN_NAME" ] || cp "$BIN_DIR/assay" ".build/release/$BIN_NAME"
+# LinterKit loads its scripts and SwiftLint configs through Bundle.module, so the release archive must
+# ship assay-cli_*.bundle (macOS) / .resources (Linux) next to the binary (test bundles excluded).
+DIST_DIR=".build/dist"
+rm -rf "$DIST_DIR"
+mkdir -p "$DIST_DIR"
+cp "$BIN_DIR/assay" "$DIST_DIR/$BIN_NAME"
+find "$BIN_DIR" -maxdepth 1 \( -name 'assay-cli_*.bundle' -o -name 'assay-cli_*.resources' \) \
+    ! -name '*Tests.*' -exec cp -R {} "$DIST_DIR/" \;
+ls "$DIST_DIR"
 '''
 
 [tasks.release]
