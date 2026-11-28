@@ -14,12 +14,55 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
-    uses: amine2233/ci-shared/.github/workflows/release-binaries.yml@1.1
+    uses: amine2233/ci-shared/.github/workflows/release-binaries.yml@1.3.2
     with:
       binary-name: assay
+      release-runner: ubuntu-24.04
       release-args: ${{ inputs.dry_run && '--dry-run --write-change-log' || '--write-change-log' }}
-      targets: '[{"runner":"macos-26","target":"darwin-amd64","args":"--arch x86_64"},{"runner":"macos-26","target":"darwin-arm64"},{"runner":"ubuntu-latest","target":"linux-x86_64"},{"runner":"ubuntu-24.04-arm","target":"linux-arm64"}]'
+      # ci-shared archives only the binary; LinterKit also needs its resource bundle next to it.
+      enable-linux: false
+      enable-macos: false
     secrets: inherit
+
+  binaries:
+    name: Build ${{ matrix.target }}
+    needs: release-binaries
+    if: ${{ !inputs.dry_run }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: darwin-arm64, runner: macos-26, args: "--arch arm64" }
+          - { target: darwin-amd64, runner: macos-26, args: "--arch x86_64" }
+          - { target: linux-x86_64, runner: ubuntu-24.04, args: "" }
+          - { target: linux-arm64, runner: ubuntu-24.04-arm, args: "" }
+    permissions:
+      contents: write
+    steps:
+      - id: release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName -q .tagName)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.release.outputs.tag }}
+
+      - uses: amine2233/ci-shared/actions/mise-run@main
+        with:
+          tasks: build-release ${{ matrix.args }}
+
+      - name: Package and upload
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.release.outputs.tag }}
+          ASSET: assay-${{ matrix.target }}.tar.gz
+        run: |
+          set -euo pipefail
+          tar -czf "$ASSET" -C .build/dist .
+          tar -tzf "$ASSET"
+          gh release upload "$TAG" "$ASSET" --clobber
 
   # Native runner per architecture: the Swift build is far too slow under QEMU.
   image:
@@ -40,17 +83,17 @@ jobs:
       tag: ${{ steps.release.outputs.tag }}
       image: ${{ steps.release.outputs.image }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-
       - id: release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          echo "tag=$(gh release view --json tagName -q .tagName)" >> "$GITHUB_OUTPUT"
+          echo "tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName -q .tagName)" >> "$GITHUB_OUTPUT"
           echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.release.outputs.tag }}
 
       - uses: docker/setup-buildx-action@v3
 
@@ -65,6 +108,8 @@ jobs:
           context: .
           push: true
           tags: ${{ steps.release.outputs.image }}:${{ steps.release.outputs.tag }}-${{ matrix.arch }}
+          # Links the ghcr package to this repo so GITHUB_TOKEN may write it.
+          labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
           cache-from: type=gha,scope=${{ matrix.arch }}
           cache-to: type=gha,scope=${{ matrix.arch }},mode=max
 

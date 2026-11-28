@@ -1,7 +1,7 @@
 # Sourced by mise ([env] _.source) for every task.
-# The Swift 6.3.3 toolchain (SwiftPM, docc) and executor are built for Ubuntu 24.04
+# The Swift toolchain (SwiftPM, docc) and executor are built for Ubuntu 24.04
 # and link libxml2.so.2 + ICU 74. Ubuntu 26.04 (ubuntu-latest since 2026-10) only
-# ships libxml2.so.16 and has no 6.3.3 toolchain, so borrow the 24.04 libraries
+# ships libxml2.so.16, so borrow the 24.04 libraries
 # into a cache dir and expose them through LD_LIBRARY_PATH.
 
 [ "$(uname -s)" = "Linux" ] || return 0
