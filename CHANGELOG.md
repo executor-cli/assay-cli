@@ -1,3 +1,12 @@
+# [1.1.4](https://github.com/executor-cli/assay-cli/compare/1.1.3...1.1.4) (2026-11-28)
+
+
+## Bug Fixes
+
+
+* ship LinterKit resource bundle in release binaries (#12) ([7ae3219](https://github.com/executor-cli/assay-cli/commit/7ae32195ae0879f04f90b83cff0ee847f36bf3af))
+
+
 # [1.1.3](https://github.com/executor-cli/assay-cli/compare/1.1.2...1.1.3) (2026-11-27)
 
 
