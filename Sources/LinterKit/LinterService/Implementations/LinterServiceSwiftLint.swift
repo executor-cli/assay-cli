@@ -35,12 +35,15 @@ struct LinterServiceSwiftLint: LinterService {
         reporter: LinterType,
         verbose: Bool
     ) throws -> Data {
-        let resolvedConfigPath = try resolveConfigPath()
+        let resolvedConfigURL = try resolveConfigURL()
+        defer {
+            if configFilePath == nil {
+                try? FileManager.default.removeItem(at: resolvedConfigURL)
+            }
+        }
 
         let ruleRegistry = RuleRegistry.shared
         ruleRegistry.register(rules: builtInRules + coreRules)
-
-        let resolvedConfigURL = URL(fileURLWithPath: resolvedConfigPath)
 
         let configuration: Configuration
         if configFilePath != nil {
@@ -95,19 +98,16 @@ struct LinterServiceSwiftLint: LinterService {
         }
     }
 
-    private func resolveConfigPath() throws -> String {
+    private func resolveConfigURL() throws -> URL {
         if let configFilePath {
             guard FileManager.default.fileExists(atPath: configFilePath) else {
                 throw LinterError.customConfigFileNotFound(path: configFilePath)
             }
 
-            return configFilePath
+            return URL(fileURLWithPath: configFilePath)
         }
-        guard let bundled = Bundle.module
-            .path(forResource: fileResourceName, ofType: "yml")
-        else { throw LinterError.missingSwiftLintYamlFile }
 
-        return bundled
+        return try EmbeddedConfiguration.writeTemporaryFile(named: fileResourceName)
     }
 
     private static func generateFingerprint(_ violation: StyleViolation) -> String {

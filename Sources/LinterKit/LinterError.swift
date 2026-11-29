@@ -12,7 +12,7 @@ extension LinterError: LocalizedError {
         case .detectedSwiftLintError:
             "SwiftLint detected violations."
         case .missingSwiftLintYamlFile:
-            "Bundled SwiftLint configuration file is missing."
+            "Embedded SwiftLint configuration is missing."
         case let .customConfigFileNotFound(path):
             "Provided --config-file path does not exist: \(path)"
         }
