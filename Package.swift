@@ -112,9 +112,8 @@ let package = Package(
                 .product(name: "CascadeKit", package: "cascade-kit")
             ],
             resources: [
-                .copy("Resources/lint-missing-docs.sh"),
-                .copy("Resources/swiftlint-missingdoc.yml"),
-                .copy("Resources/com.raywenderlich.swiftlint.yml")
+                .embedInCode("Resources/swiftlint-missingdoc.yml"),
+                .embedInCode("Resources/com.raywenderlich.swiftlint.yml")
             ],
             swiftSettings: [
                 .swiftLanguageMode(.v5)

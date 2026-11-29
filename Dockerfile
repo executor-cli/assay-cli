@@ -30,8 +30,7 @@ RUN --mount=type=cache,target=/build/.build \
     swift build --package-path /build $SWIFT_FLAGS --product assay && \
     BIN_PATH=$(swift build --package-path /build $SWIFT_FLAGS --show-bin-path) && \
     mkdir -p /runtime/usr/bin && \
-    install -m 0755 "$BIN_PATH/assay" /runtime/usr/bin/assay && \
-    find "$BIN_PATH" -maxdepth 1 -name "assay-cli_*.resources" -exec cp -r {} /runtime/usr/bin/ \;
+    install -m 0755 "$BIN_PATH/assay" /runtime/usr/bin/assay
 
 # SwiftLint loads SourceKit at runtime, which links the compiler's swift-syntax libraries and a few
 # Swift runtime libraries. Keep the toolchain layout so their $ORIGIN RUNPATHs still resolve.
