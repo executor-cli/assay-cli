@@ -1,3 +1,12 @@
+# [1.1.5](https://github.com/executor-cli/assay-cli/compare/1.1.4...1.1.5) (2026-11-29)
+
+
+## Bug Fixes
+
+
+* build darwin-amd64 natively and skip mise cache in release builds (#13) ([fbb6694](https://github.com/executor-cli/assay-cli/commit/fbb66949d0867a25d7e8e393298ac1e8a15908de))
+
+
 # [1.1.4](https://github.com/executor-cli/assay-cli/compare/1.1.3...1.1.4) (2026-11-28)
 
 
