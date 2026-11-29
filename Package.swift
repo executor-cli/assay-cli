@@ -115,9 +115,6 @@ let package = Package(
                 .copy("Resources/lint-missing-docs.sh"),
                 .copy("Resources/swiftlint-missingdoc.yml"),
                 .copy("Resources/com.raywenderlich.swiftlint.yml")
-            ],
-            swiftSettings: [
-                .swiftLanguageMode(.v5)
             ]
         ),
         .testTarget(
