@@ -52,6 +52,9 @@ jobs:
       - uses: amine2233/ci-shared/actions/mise-run@main
         with:
           tasks: build-release ${{ matrix.args }}
+          # The tool cache is shared with CI on ubuntu-latest (26.04), whose Swift needs GLIBC 2.43,
+          # so restoring it on ubuntu-24.04 breaks swift.
+          cache: "false"
 
       - name: Package and upload
         env:
