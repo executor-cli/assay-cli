@@ -71,10 +71,15 @@ struct LinterServiceSwiftLint: LinterService {
             !Self.isExcluded(file.path?.path ?? "", matching: exclude)
         }
 
-        let storage = RuleStorage()
+        // SwiftLint predates strict concurrency, so neither type is marked Sendable. Sharing them across
+        // `parallelFlatMap` is safe: the configuration is never mutated while linting, and RuleStorage
+        // serializes its writes on a barrier queue. SwiftLint shares both the same way in its own lint
+        // command.
+        nonisolated(unsafe) let sharedConfiguration = configuration
+        nonisolated(unsafe) let storage = RuleStorage()
 
         let violations = swiftFiles.parallelFlatMap {
-            Linter(file: $0, configuration: configuration)
+            Linter(file: $0, configuration: sharedConfiguration)
                 .collect(into: storage)
                 .styleViolations(using: storage)
         }

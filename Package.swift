@@ -114,9 +114,6 @@ let package = Package(
             resources: [
                 .embedInCode("Resources/swiftlint-missingdoc.yml"),
                 .embedInCode("Resources/com.raywenderlich.swiftlint.yml")
-            ],
-            swiftSettings: [
-                .swiftLanguageMode(.v5)
             ]
         ),
         .testTarget(
