@@ -1,3 +1,12 @@
+# [1.1.6](https://github.com/executor-cli/assay-cli/compare/1.1.5...1.1.6) (2026-11-29)
+
+
+## Bug Fixes
+
+
+* embed SwiftLint configurations in the binary (#14) ([5932670](https://github.com/executor-cli/assay-cli/commit/593267009696adbbf05a5abbd359dd843f2964e8))
+
+
 # [1.1.5](https://github.com/executor-cli/assay-cli/compare/1.1.4...1.1.5) (2026-11-29)
 
 
