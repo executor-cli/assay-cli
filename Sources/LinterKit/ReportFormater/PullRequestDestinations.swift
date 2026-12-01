@@ -25,8 +25,12 @@ enum PullRequestDestinations {
     static func make(for provider: CIProvider, environment: [String: String]) -> [any ReportDestination] {
         guard let token = environment[tokenKey], !token.isEmpty else { return [] }
 
+        // GitHub caches comment lists for 60 s: a cached list would make the next command post duplicates.
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.urlCache = nil
+        configuration.requestCachePolicy = .reloadIgnoringLocalCacheData
         let network = NetworkProviderFactory.create(
-            networkService: URLSession.shared,
+            networkService: URLSession(configuration: configuration),
             modifiers: [RequestModifierFactory.bearerToken(token: token)]
         )
         let target = switch provider {
