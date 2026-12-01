@@ -99,6 +99,29 @@ final class LinterServiceSwiftLintTests: XCTestCase {
         XCTAssertTrue(decoded is [Any], "Expected JSON array output from linter")
     }
 
+    func test_execute_applies_bundled_opt_in_rules_when_no_override() throws {
+        // GIVEN: `force_unwrapping` is only enabled by the bundled config's `opt_in_rules`.
+        let swiftFile = try writeSwiftFile(
+            named: "Sample.swift",
+            contents: "let value: Int? = 1\nlet unwrapped = value!\n"
+        )
+        let service = LinterServiceSwiftLint(
+            fileResourceName: "com.raywenderlich.swiftlint",
+            additionalConfiguration: [:],
+            onlyRule: [],
+            jsonEncoder: JSONEncoder(),
+            configFilePath: nil
+        )
+        let path = try AbsolutePath(validating: swiftFile.path)
+
+        // WHEN
+        let data = try service.execute(forPaths: [path], reporter: .json, verbose: false)
+
+        // THEN
+        let ruleIDs = try JSONDecoder().decode([SwiftLintFile].self, from: data).map(\.rule_id)
+        XCTAssertTrue(ruleIDs.contains("force_unwrapping"), "Got \(ruleIDs)")
+    }
+
     func test_execute_throws_missing_yaml_when_neither_override_nor_bundled_resource() throws {
         // GIVEN: no override and a fileResourceName that does NOT exist in the bundle.
         let swiftFile = try writeSwiftFile(

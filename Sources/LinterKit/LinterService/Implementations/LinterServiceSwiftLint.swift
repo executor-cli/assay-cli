@@ -51,7 +51,9 @@ struct LinterServiceSwiftLint: LinterService {
         let ruleRegistry = RuleRegistry.shared
 
         let configuration: Configuration
-        if configFilePath != nil {
+        // `Configuration(parentConfiguration:dict:)` builds its rules from `dict` alone (the parent only
+        // drives validation), so without overrides it would drop the file's rules.
+        if configFilePath != nil || (additionalConfiguration.isEmpty && onlyRule.isEmpty) {
             configuration = Configuration(configurationFiles: [resolvedConfigURL])
         } else {
             let parentConfiguration = Configuration(
