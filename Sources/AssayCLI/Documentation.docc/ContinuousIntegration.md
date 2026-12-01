@@ -24,8 +24,8 @@ Comments are posted automatically when the job runs for a pull or merge request 
 variable holds a token that may comment. Without the token, nothing is posted and the rest of the report
 is unchanged.
 
-- The summary comment starts with `<!-- executor-report -->`. Every run updates it instead of adding a
-  new one.
+- The summary comment starts with `<!-- executor-report -->`. Every run deletes the summaries of earlier
+  runs and posts a new one, so the latest report is always the last comment.
 - Each error and warning gets a comment on its line of the diff, up to 50 per run. A run keeps the
   comments of issues still there and deletes those of fixed issues. An issue on a line outside the diff
   gets no line comment but stays in the summary table.
