@@ -26,3 +26,7 @@ Format and lint Swift code from the command line.
 ### Configuration
 
 - <doc:Configuration>
+
+### Integration
+
+- <doc:ContinuousIntegration>

@@ -39,7 +39,7 @@ struct DeadCodeCommand: ParsableCommand {
     var reportPath: AbsolutePath = .currentWorkingDirectory
 
     @Option(
-        help: "Name of the runner to use (default: is CI_RUNNER_NAME or empty string)"
+        help: "Prefix added to the report filename, e.g. the CI runner name (default: none)"
     )
     var runnerName: String?
 

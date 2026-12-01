@@ -105,7 +105,7 @@ final class LinterRunnerDefaultTests: XCTestCase {
         // GIVEN
         let serviceMock = LinterServiceMock()
         let formaterMock = ReportFormaterMock()
-        let emptyData = "{}".data(using: .utf8)!
+        let emptyData = "[]".data(using: .utf8)!
 
         serviceMock.executeReturnValue = emptyData
 

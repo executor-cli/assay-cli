@@ -29,9 +29,9 @@ struct LinterRunnerDefault: LinterRunner {
 
         try reportFormater.report(from: results, verbose: verbose)
 
-        let valueResults = String(data: results, encoding: .utf8) ?? ""
+        let isClean = (try? JSONSerialization.jsonObject(with: results) as? [Any])?.isEmpty == true
 
-        if throwError, valueResults != "{}" {
+        if throwError, !isClean {
             throw LinterError.detectedSwiftLintError
         }
     }
