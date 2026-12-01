@@ -1,5 +1,8 @@
 import AppCore
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 import GitProviderNetwork
 import GitProviderNetworkGithub
 import GitProviderNetworkGitlab
