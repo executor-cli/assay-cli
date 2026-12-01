@@ -37,6 +37,14 @@ let package = Package(
             from: "1.0.0"
         ),
         .package(
+            url: "https://github.com/amine2233/swift-git-provider-kit",
+            from: "1.1.0"
+        ),
+        .package(
+            url: "https://github.com/amine2233/swift-networking-middle",
+            from: "1.0.0"
+        ),
+        .package(
             url: "https://github.com/apple/swift-nio-ssl",
             from: "2.36.0"
         ),
@@ -140,7 +148,13 @@ let package = Package(
                 .product(name: "CascadeKit", package: "cascade-kit"),
                 .product(name: "ReportKit", package: "swift-report-kit"),
                 .product(name: "ReportKitCI", package: "swift-report-kit"),
-                .product(name: "ReportKitGitHub", package: "swift-report-kit")
+                .product(name: "ReportKitGitHub", package: "swift-report-kit"),
+                .product(name: "ReportKitGitLab", package: "swift-report-kit"),
+                .product(name: "ReportKitPullRequest", package: "swift-report-kit"),
+                .product(name: "GitProviderNetwork", package: "swift-git-provider-kit"),
+                .product(name: "GitProviderNetworkGithub", package: "swift-git-provider-kit"),
+                .product(name: "GitProviderNetworkGitlab", package: "swift-git-provider-kit"),
+                .product(name: "NetworkingMiddle", package: "swift-networking-middle")
             ],
             resources: [
                 .embedInCode("Resources/swiftlint-missingdoc.yml"),
