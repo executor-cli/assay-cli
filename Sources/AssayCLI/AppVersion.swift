@@ -1,2 +1,3 @@
 /// Release version of this CLI, shown by `assay --version`.
-let appVersion = "1.0.0"
+/// Rewritten on each release by `scripts/bumpversion.sh` (see `releaserc.yml`).
+let appVersion = "1.1.6"

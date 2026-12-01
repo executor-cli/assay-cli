@@ -22,7 +22,9 @@ jobs:
       # Built by the `binaries` job below, which carries the cross-arch and runner-specific build fixes.
       enable-linux: false
       enable-macos: false
-    secrets: inherit
+    # The release commit (CHANGELOG.md, README.md, AppVersion.swift) and tag are pushed with RELEASE_TOKEN.
+    secrets:
+      GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
 
   binaries:
     name: Build ${{ matrix.target }}
