@@ -1,3 +1,18 @@
+# [1.3.0](https://github.com/executor-cli/assay-cli/compare/1.2.0...1.3.0) (2026-12-01)
+
+
+## Features
+
+
+* report with swift-report-kit on the console, GitHub summary and PR/MR comments (#25) ([d5d5fd3](https://github.com/executor-cli/assay-cli/commit/d5d5fd30d242ca2a54b138afeb5d9572bc185f27))
+
+
+## Bug Fixes
+
+
+* apply the built-in SwiftLint config when --config-file is not passed (#24) ([f726025](https://github.com/executor-cli/assay-cli/commit/f7260254e21ae16bac1e9967e7099e64c8079a78))
+
+
 # [1.2.0](https://github.com/executor-cli/assay-cli/compare/1.1.6...1.2.0) (2026-12-01)
 
 
