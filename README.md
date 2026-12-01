@@ -2,6 +2,16 @@
 
 A small Swift CLI that formats and lints Swift code, built on [SwiftFormat](https://github.com/nicklockwood/SwiftFormat) and [SwiftLint](https://github.com/realm/SwiftLint) as libraries (no separate binaries needed). On macOS it also finds unused code with [Periphery](https://github.com/executor-cli/periphery).
 
+## Install
+
+Download the release binary for your platform (`darwin-arm64`, `darwin-amd64`, `linux-x86_64`, `linux-arm64`):
+
+```bash
+curl -fsSL https://github.com/executor-cli/assay-cli/releases/download/1.1.6/assay-darwin-arm64.tar.gz | tar -xz -C ~/.local/bin
+```
+
+Release notes are in [CHANGELOG.md](CHANGELOG.md).
+
 ## Usage
 
 ```bash
