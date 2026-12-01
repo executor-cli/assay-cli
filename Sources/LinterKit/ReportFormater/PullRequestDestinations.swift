@@ -49,7 +49,7 @@ enum PullRequestDestinations {
             linker: target.linker
         )
         return [
-            PullRequestSummaryDestination(notes: target.notes, number: target.number, renderer: markdown),
+            PullRequestCommentDestination(notes: target.notes, number: target.number, renderer: markdown),
             InlineDiagnosticsDestination(comments: target.comments, number: target.number) { message in
                 FileHandle.standardError.write(Data((message + "\n").utf8))
             }

@@ -25,7 +25,7 @@ final class PullRequestDestinationsTests: XCTestCase {
         ])
 
         XCTAssertEqual(destinations.count, 2)
-        XCTAssertTrue(destinations.first is PullRequestSummaryDestination)
+        XCTAssertTrue(destinations.first is PullRequestCommentDestination)
         XCTAssertTrue(destinations.last is InlineDiagnosticsDestination)
     }
 

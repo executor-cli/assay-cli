@@ -34,7 +34,7 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/executor-cli/swift-report-kit.git",
-            from: "1.0.0"
+            from: "1.1.0"
         ),
         .package(
             url: "https://github.com/amine2233/swift-git-provider-kit",

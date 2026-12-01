@@ -26,9 +26,9 @@ is unchanged.
 
 - The summary comment starts with `<!-- executor-report -->`. Every run deletes the summaries of earlier
   runs and posts a new one, so the latest report is always the last comment.
-- Each error and warning gets a comment on its line of the diff, up to 50 per run. A run keeps the
-  comments of issues still there and deletes those of fixed issues. An issue on a line outside the diff
-  gets no line comment but stays in the summary table.
+- Each error and warning gets a comment on its line of the diff, up to 50 per run. Every run posts its
+  line comments again and deletes those of earlier runs. An issue on a line outside the diff gets no line
+  comment but stays in the summary table.
 - Every `assay` command of a job adds its section to the same report, kept in a file named after the job
   in the temporary folder. Run `linter code`, `linter documentation` and `deadcode` in one job: a command
   in another job replaces the summary comment and the line comments of the first one.

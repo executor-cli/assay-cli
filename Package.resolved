@@ -1,5 +1,5 @@
 {
-  "originHash" : "5ad3b2af7983dfdc375cac812353a85d345e2fa7ae45aeb5623c50d350b62927",
+  "originHash" : "2dba59a0ca28409cbb78ecfad38e59316bfa94b848af52883ae0b6cdb868643b",
   "pins" : [
     {
       "identity" : "aexml",
@@ -238,8 +238,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/executor-cli/swift-report-kit.git",
       "state" : {
-        "revision" : "1cddadad813b19cbd56ad95613d57dff651f6bf6",
-        "version" : "1.0.0"
+        "revision" : "d9a2c59eb72e669974e26400ed308aedf1278cde",
+        "version" : "1.1.0"
       }
     },
     {
