@@ -4,7 +4,7 @@ import Foundation
 // MARK: - Protocol
 
 /// Protocol for printing output to various destinations.
-public protocol Printer: Sendable {
+protocol Printer: Sendable {
     /// Prints a string to the output destination.
     /// - Parameter string: The string to print.
     func print(_ string: String)

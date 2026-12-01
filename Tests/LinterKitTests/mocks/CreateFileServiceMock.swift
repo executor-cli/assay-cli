@@ -38,15 +38,6 @@ final class CreateFileServiceMock: CreateFileService, @unchecked Sendable {
     // MARK: - createDirectory
 
     var createDirectoryAtPathWithIntermediateDirectoriesAttributesCallsCount = 0
-    var createDirectoryAtPathWithIntermediateDirectoriesAttributesCalled: Bool {
-        createDirectoryAtPathWithIntermediateDirectoriesAttributesCallsCount > 0
-    }
-
-    var createDirectoryAtPathWithIntermediateDirectoriesAttributesReceivedArguments: (
-        patch: String,
-        createIntermediates: Bool,
-        attributes: [FileAttributeKey: Any]?
-    )?
     var createDirectoryAtPathWithIntermediateDirectoriesAttributesThrowableError: Error?
 
     func createDirectory(
@@ -55,11 +46,6 @@ final class CreateFileServiceMock: CreateFileService, @unchecked Sendable {
         attributes: [FileAttributeKey: Any]?
     ) throws {
         createDirectoryAtPathWithIntermediateDirectoriesAttributesCallsCount += 1
-        createDirectoryAtPathWithIntermediateDirectoriesAttributesReceivedArguments = (
-            patch: patch,
-            createIntermediates: createIntermediates,
-            attributes: attributes
-        )
 
         if let error = createDirectoryAtPathWithIntermediateDirectoriesAttributesThrowableError {
             throw error

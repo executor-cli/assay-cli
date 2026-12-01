@@ -11,8 +11,12 @@ public enum DeadCodeInput {
     public static func excludeGlobs(_ excludes: [String]) -> [String] {
         excludes.map { exclude in
             var entry = Substring(exclude)
-            if entry.hasPrefix("./") { entry = entry.dropFirst(2) }
-            if entry.hasSuffix("/") { entry = entry.dropLast() }
+            if entry.hasPrefix("./") {
+                entry = entry.dropFirst(2)
+            }
+            if entry.hasSuffix("/") {
+                entry = entry.dropLast()
+            }
             return "**/\(entry)/**"
         }
     }
