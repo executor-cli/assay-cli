@@ -1,3 +1,18 @@
+# [1.2.0](https://github.com/executor-cli/assay-cli/compare/1.1.6...1.2.0) (2026-12-01)
+
+
+## Features
+
+
+* add the macOS-only deadcode command (#8) ([e109674](https://github.com/executor-cli/assay-cli/commit/e109674af6ca57699bc39dfb6466cd41740a3b0f))
+
+
+## Bug Fixes
+
+
+* bump AppVersion and README on each release with RELEASE_TOKEN (#23) ([5a24d21](https://github.com/executor-cli/assay-cli/commit/5a24d21e7401821f6ce9b4a93993c3f34b7e52a6))
+
+
 # [1.1.6](https://github.com/executor-cli/assay-cli/compare/1.1.5...1.1.6) (2026-11-29)
 
 
