@@ -6,9 +6,6 @@ final class FormatterProviderMock: FormatterProvider, @unchecked Sendable {
     // MARK: - format
 
     private(set) var formatCallsCount = 0
-    var formatCalled: Bool {
-        formatCallsCount > 0
-    }
 
     private(set) var formatReceivedArguments: (paths: [AbsolutePath], args: String)?
     private(set) var formatReceivedInvocations: [(paths: [AbsolutePath], args: String)] = []

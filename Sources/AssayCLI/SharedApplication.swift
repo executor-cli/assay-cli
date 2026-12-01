@@ -1,5 +1,3 @@
-import App
-import AppConfiguration
 import CascadeKit
 
 /// The shared application container (Vapor's `app`), owned by the executable.

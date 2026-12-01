@@ -2,8 +2,17 @@ import Testing
 @testable import AssayCLI
 
 @Test
-func example() {
-    // Write your test here and use APIs like `#expect(...)` to check expected conditions.
-    // Swift Testing Documentation
-    // https://developer.apple.com/documentation/testing
+func rootCommandExposesNameAndVersion() {
+    let configuration = AssayCLI.configuration
+
+    #expect(configuration.commandName == "assay")
+    #expect(configuration.version == appVersion)
+}
+
+@Test
+func rootCommandRegistersFeatureSubcommands() {
+    let subcommandNames = AssayCLI.configuration.subcommands.compactMap { $0.configuration.commandName }
+
+    #expect(subcommandNames.contains("format"))
+    #expect(subcommandNames.contains("linter"))
 }
