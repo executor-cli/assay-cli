@@ -33,6 +33,10 @@ let package = Package(
             exact: "0.3.8"
         ),
         .package(
+            url: "https://github.com/executor-cli/swift-report-kit.git",
+            from: "1.0.0"
+        ),
+        .package(
             url: "https://github.com/apple/swift-nio-ssl",
             from: "2.36.0"
         ),
@@ -133,7 +137,10 @@ let package = Package(
                 .product(name: "SwiftLintFramework", package: "SwiftLint"),
                 .product(name: "Path", package: "Path"),
                 .product(name: "NIOSSL", package: "swift-nio-ssl"),
-                .product(name: "CascadeKit", package: "cascade-kit")
+                .product(name: "CascadeKit", package: "cascade-kit"),
+                .product(name: "ReportKit", package: "swift-report-kit"),
+                .product(name: "ReportKitCI", package: "swift-report-kit"),
+                .product(name: "ReportKitGitHub", package: "swift-report-kit")
             ],
             resources: [
                 .embedInCode("Resources/swiftlint-missingdoc.yml"),

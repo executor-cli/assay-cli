@@ -19,7 +19,7 @@ final class ReportFormaterFactoryTests: XCTestCase {
         let formatter = withDependencies {
             $0.printer = PrinterMock()
         } operation: {
-            ReportFormaterFactory().build(from: type)
+            ReportFormaterFactory().build(from: type, environment: [:])
         }
 
         // THEN
@@ -35,7 +35,7 @@ final class ReportFormaterFactoryTests: XCTestCase {
         let formatter = withDependencies {
             $0.printer = printerMock
         } operation: {
-            ReportFormaterFactory().build(from: type)
+            ReportFormaterFactory().build(from: type, environment: [:])
         }
 
         // THEN
@@ -51,7 +51,7 @@ final class ReportFormaterFactoryTests: XCTestCase {
         let formatter = withDependencies {
             $0.printer = printerMock
         } operation: {
-            ReportFormaterFactory().build(from: type)
+            ReportFormaterFactory().build(from: type, environment: [:])
         }
 
         // THEN
@@ -68,11 +68,21 @@ final class ReportFormaterFactoryTests: XCTestCase {
             let formatter = withDependencies {
                 $0.printer = printerMock
             } operation: {
-                ReportFormaterFactory().build(from: type)
+                ReportFormaterFactory().build(from: type, environment: [:])
             }
 
             // Verify formatter was created for each type
             XCTAssertNotNil(formatter)
         }
+    }
+
+    func test_factory_adds_the_github_summary_on_github_actions() {
+        let formatter = withDependencies {
+            $0.printer = PrinterMock()
+        } operation: {
+            ReportFormaterFactory().build(from: .codeQuality, environment: ["GITHUB_ACTIONS": "true"])
+        }
+
+        XCTAssertTrue(formatter is ReportFormaterGitHubSummary)
     }
 }

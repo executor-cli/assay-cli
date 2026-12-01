@@ -54,6 +54,7 @@ public struct LinterKitFactory: Sendable {
         )
         let reportFormater = reportFormaterFactory.build(
             from: reporter,
+            title: "Documentation",
             runnerName: runnerName,
             fileName: reportFileName,
             reportsPath: reportsPath
@@ -110,6 +111,7 @@ public struct LinterKitFactory: Sendable {
         )
         let reporterService = reportFormaterFactory.build(
             from: reporter,
+            title: "SwiftLint",
             runnerName: runnerName,
             fileName: reportFileName,
             reportsPath: reportsPath
