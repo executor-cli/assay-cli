@@ -28,6 +28,16 @@ assay deadcode [<path>] [--reporter ...] [--exclude ...]   # macOS only
 - `code-quality` reports are GitLab Code Quality JSON, written to `--report-path` (default: current directory).
 - Relative paths such as `.` are resolved against the current directory.
 
+## Continuous integration
+
+`assay` detects GitHub Actions (`GITHUB_ACTIONS=true`) and GitLab CI (`GITLAB_CI=true`):
+
+- `console` prints a status line and one table of every issue.
+- On GitHub Actions, `linter` and `deadcode` also add a Markdown table with links to the source lines to the job summary (`GITHUB_STEP_SUMMARY`), whatever the reporter.
+- On GitLab, declare the `code-quality` report as an `artifacts:reports:codequality` file to see the issues in the merge request widget.
+
+Workflow and `.gitlab-ci.yml` examples are in the DocC article `Sources/AssayCLI/Documentation.docc/ContinuousIntegration.md`.
+
 ## Excludes
 
 Excluded folders are the union of:
