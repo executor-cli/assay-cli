@@ -4,6 +4,11 @@ import NIOSSL
 import Path
 import SwiftLintFramework
 
+/// SwiftLint traps if rules are registered after the rule list was first read, so a second lint in the same
+/// process (tests, long-running hosts) must not register again. Global lets are initialized once,
+/// thread-safely.
+private let registerSwiftLintRulesOnce: Void = RuleRegistry.shared.register(rules: builtInRules + coreRules)
+
 struct LinterServiceSwiftLint: LinterService {
     private let jsonEncoder: JSONEncoder
     private let fileResourceName: String
@@ -42,8 +47,8 @@ struct LinterServiceSwiftLint: LinterService {
             }
         }
 
+        _ = registerSwiftLintRulesOnce
         let ruleRegistry = RuleRegistry.shared
-        ruleRegistry.register(rules: builtInRules + coreRules)
 
         let configuration: Configuration
         if configFilePath != nil {

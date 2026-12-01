@@ -1,13 +1,13 @@
 import Foundation
 
-public enum LinterError: Error, Equatable, Sendable {
+enum LinterError: Error, Equatable, Sendable {
     case detectedSwiftLintError
     case missingSwiftLintYamlFile
     case customConfigFileNotFound(path: String)
 }
 
 extension LinterError: LocalizedError {
-    public var errorDescription: String? {
+    var errorDescription: String? {
         switch self {
         case .detectedSwiftLintError:
             "SwiftLint detected violations."

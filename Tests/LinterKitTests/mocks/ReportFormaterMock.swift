@@ -16,14 +16,12 @@ final class ReportFormaterMock: ReportFormater, @unchecked Sendable {
     }
 
     var reportReceivedData: Data?
-    var reportReceivedArguments: (data: Data, verbose: Bool)?
     var reportReceivedInvocations: [(data: Data, verbose: Bool)] = []
     var reportThrowableError: Error?
 
     func report(from data: Data, verbose: Bool) throws {
         reportCallsCount += 1
         reportReceivedData = data
-        reportReceivedArguments = (data: data, verbose: verbose)
         reportReceivedInvocations.append((data: data, verbose: verbose))
 
         if let error = reportThrowableError {
