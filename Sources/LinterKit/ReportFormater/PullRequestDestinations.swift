@@ -15,6 +15,13 @@ import ReportKitPullRequest
 enum PullRequestDestinations {
     static let tokenKey = "REPORT_TOKEN"
 
+    private struct Target {
+        let notes: any NotesMergeRequestRepository
+        let comments: any DiffCommentsRepository
+        let linker: any SourceLinker
+        let number: Int
+    }
+
     static func make(for provider: CIProvider, environment: [String: String]) -> [any ReportDestination] {
         guard let token = environment[tokenKey], !token.isEmpty else { return [] }
 
@@ -22,62 +29,21 @@ enum PullRequestDestinations {
             networkService: URLSession.shared,
             modifiers: [RequestModifierFactory.bearerToken(token: token)]
         )
-        let notes: any NotesMergeRequestRepository
-        let comments: any DiffCommentsRepository
-        let linker: any SourceLinker
-        let number: Int
-
-        switch provider {
-        case .github:
-            let repository = environment["GITHUB_REPOSITORY"]?.split(separator: "/").map(String.init) ?? []
-            guard repository.count == 2,
-                  let baseURL = environment["GITHUB_API_URL"],
-                  let pullRequest = pullRequestNumber(eventPath: environment["GITHUB_EVENT_PATH"])
-            else { return [] }
-
-            notes = NotesMergeRequestRepositoryFactory.makeGithub(
-                baseURL: baseURL,
-                owner: repository[0],
-                repo: repository[1],
-                networkProvider: network
-            )
-            comments = DiffCommentsRepositoryFactory.makeGithub(
-                baseURL: baseURL,
-                owner: repository[0],
-                repo: repository[1],
-                networkProvider: network
-            )
-            linker = GitHubReportFactory.sourceLinker(environment: environment)
-            number = pullRequest
-        case .gitlab:
-            guard let baseURL = environment["CI_API_V4_URL"],
-                  let projectID = environment["CI_PROJECT_ID"].flatMap(Int.init),
-                  let mergeRequest = environment["CI_MERGE_REQUEST_IID"].flatMap(Int.init)
-            else { return [] }
-
-            notes = NotesMergeRequestRepositoryFactory.make(
-                baseURL: baseURL,
-                projectID: projectID,
-                networkProvider: network
-            )
-            comments = DiffCommentsRepositoryFactory.make(
-                baseURL: baseURL,
-                projectID: projectID,
-                networkProvider: network
-            )
-            linker = GitLabReportFactory.sourceLinker(environment: environment)
-            number = mergeRequest
+        let target = switch provider {
+        case .github: github(environment: environment, network: network)
+        case .gitlab: gitlab(environment: environment, network: network)
         }
+        guard let target else { return [] }
 
         let markdown = ReportRendererFactory.make(
             .markdown,
             environment: environment,
             isTerminal: false,
-            linker: linker
+            linker: target.linker
         )
         return [
-            PullRequestCommentDestination(notes: notes, number: number, renderer: markdown),
-            InlineDiagnosticsDestination(comments: comments, number: number) { message in
+            PullRequestCommentDestination(notes: target.notes, number: target.number, renderer: markdown),
+            InlineDiagnosticsDestination(comments: target.comments, number: target.number) { message in
                 FileHandle.standardError.write(Data((message + "\n").utf8))
             }
         ]
@@ -85,20 +51,68 @@ enum PullRequestDestinations {
 
     /// The `pull_request.number` of the event payload; `nil` for events that are not about a pull request.
     static func pullRequestNumber(eventPath: String?) -> Int? {
-        struct Event: Decodable {
-            struct PullRequest: Decodable {
-                let number: Int
-            }
-
-            enum CodingKeys: String, CodingKey {
-                case pullRequest = "pull_request"
-            }
-
-            let pullRequest: PullRequest?
-        }
-
         guard let eventPath, let data = FileManager.default.contents(atPath: eventPath) else { return nil }
 
-        return (try? JSONDecoder().decode(Event.self, from: data))?.pullRequest?.number
+        return (try? JSONDecoder().decode(GitHubEvent.self, from: data))?.pullRequest?.number
     }
+
+    private static func github(environment: [String: String], network: any NetworkProvider) -> Target? {
+        let repository = environment["GITHUB_REPOSITORY"]?.split(separator: "/").map(String.init) ?? []
+        guard repository.count == 2,
+              let baseURL = environment["GITHUB_API_URL"],
+              let number = pullRequestNumber(eventPath: environment["GITHUB_EVENT_PATH"])
+        else { return nil }
+
+        return Target(
+            notes: NotesMergeRequestRepositoryFactory.makeGithub(
+                baseURL: baseURL,
+                owner: repository[0],
+                repo: repository[1],
+                networkProvider: network
+            ),
+            comments: DiffCommentsRepositoryFactory.makeGithub(
+                baseURL: baseURL,
+                owner: repository[0],
+                repo: repository[1],
+                networkProvider: network
+            ),
+            linker: GitHubReportFactory.sourceLinker(environment: environment),
+            number: number
+        )
+    }
+
+    private static func gitlab(environment: [String: String], network: any NetworkProvider) -> Target? {
+        guard let baseURL = environment["CI_API_V4_URL"],
+              let projectID = environment["CI_PROJECT_ID"].flatMap(Int.init),
+              let number = environment["CI_MERGE_REQUEST_IID"].flatMap(Int.init)
+        else { return nil }
+
+        return Target(
+            notes: NotesMergeRequestRepositoryFactory.make(
+                baseURL: baseURL,
+                projectID: projectID,
+                networkProvider: network
+            ),
+            comments: DiffCommentsRepositoryFactory.make(
+                baseURL: baseURL,
+                projectID: projectID,
+                networkProvider: network
+            ),
+            linker: GitLabReportFactory.sourceLinker(environment: environment),
+            number: number
+        )
+    }
+}
+
+/// The part of a GitHub Actions event payload that names the pull request.
+private struct GitHubEvent: Decodable {
+    struct PullRequest: Decodable {
+        let number: Int
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case pullRequest = "pull_request"
+    }
+
+    let pullRequest: PullRequest?
 }
