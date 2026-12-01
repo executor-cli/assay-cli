@@ -26,7 +26,7 @@ assay linter code Sources --reporter code-quality --report-path reports --throw-
 | `--throw-error` | Exit with an error when violations are found. |
 | `--verbose` | Print detailed information. |
 
-`code-quality` and `json` write a report file. `console` prints to the terminal.
+`code-quality` and `json` write a report file. `console` prints a table of every issue. On GitHub Actions every reporter also adds the issues to the job summary: see <doc:ContinuousIntegration>.
 
 ## Excludes
 

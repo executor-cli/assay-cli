@@ -28,7 +28,7 @@ assay deadcode Packages/Feature --report-path reports --exclude Generated
 | `--exclude` | A folder name or path whose results are not reported. Repeatable. |
 | `--verbose` | Print detailed information. |
 
-`code-quality` and `json` write a report file. `console` prints to the terminal.
+`code-quality` and `json` write a report file. `console` prints a table of every issue. On GitHub Actions every reporter also adds the issues to the job summary: see <doc:ContinuousIntegration>.
 
 ## Exit code
 

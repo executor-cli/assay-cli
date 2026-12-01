@@ -71,6 +71,7 @@ struct DeadCodeCommand: ParsableCommand {
 
         let reportFormater = app.make(ReportFormaterFactoryKey.self).build(
             from: reporter,
+            title: "Dead code",
             runnerName: runnerName,
             fileName: filename,
             reportsPath: reportPath
