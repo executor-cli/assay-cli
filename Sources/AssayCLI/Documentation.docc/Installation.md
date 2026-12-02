@@ -4,7 +4,7 @@ Install `assay` from a release binary, a container image, or from source.
 
 ## Release binaries
 
-Download the archive for your platform from the [GitHub releases](https://github.com/executor-cli/assay-cli/releases): `darwin-arm64`, `darwin-amd64`, `linux-x86_64` or `linux-arm64`. Extract it and put `assay` on your `PATH`.
+Download the archive for your platform from the [GitHub releases](https://github.com/executor-cli/assay-cli/releases): `darwin-arm64`, `darwin-amd64`, `linux-x86_64` or `linux-arm64`. Extract it and put `assay` on your `PATH`. On macOS, keep the included `.dylib` files alongside `assay`; mise's GitHub backend preserves them when installing the archive.
 
 ## Container image
 

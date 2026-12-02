@@ -10,6 +10,8 @@ Download the release binary for your platform (`darwin-arm64`, `darwin-amd64`, `
 curl -fsSL https://github.com/executor-cli/assay-cli/releases/download/1.3.0/assay-darwin-arm64.tar.gz | tar -xz -C ~/.local/bin
 ```
 
+If a macOS archive includes `.dylib` files, keep them alongside `assay`. mise's GitHub backend preserves them when installing the release archive.
+
 Release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Usage
