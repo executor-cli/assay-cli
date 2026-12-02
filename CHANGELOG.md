@@ -1,3 +1,12 @@
+# [1.3.1](https://github.com/executor-cli/assay-cli/compare/1.3.0...1.3.1) (2026-12-02)
+
+
+## Bug Fixes
+
+
+* package macOS runtime libraries in releases (#27) ([d158506](https://github.com/executor-cli/assay-cli/commit/d1585063c2a35aea78fc32d70ad052410774f573))
+
+
 # [1.3.0](https://github.com/executor-cli/assay-cli/compare/1.2.0...1.3.0) (2026-12-01)
 
 

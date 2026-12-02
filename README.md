@@ -7,7 +7,7 @@ A small Swift CLI that formats and lints Swift code, built on [SwiftFormat](http
 Download the release binary for your platform (`darwin-arm64`, `darwin-amd64`, `linux-x86_64`, `linux-arm64`):
 
 ```bash
-curl -fsSL https://github.com/executor-cli/assay-cli/releases/download/1.3.0/assay-darwin-arm64.tar.gz | tar -xz -C ~/.local/bin
+curl -fsSL https://github.com/executor-cli/assay-cli/releases/download/1.3.1/assay-darwin-arm64.tar.gz | tar -xz -C ~/.local/bin
 ```
 
 If a macOS archive includes `.dylib` files, keep them alongside `assay`. mise's GitHub backend preserves them when installing the release archive.
