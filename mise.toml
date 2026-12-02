@@ -53,11 +53,35 @@ if [ -n "$usage_arch" ] && [ "$usage_arch" != "$(uname -m)" ]; then
 fi
 swift build -c release --disable-sandbox $BUILD_SYSTEM $STATIC ${usage_arch:+--arch "$usage_arch"}
 BIN_DIR=$(swift build -c release --show-bin-path --disable-sandbox $BUILD_SYSTEM ${usage_arch:+--arch "$usage_arch"})
-# LinterKit embeds its SwiftLint configs in the binary, so the release archive ships the binary alone.
 DIST_DIR=".build/dist"
 rm -rf "$DIST_DIR"
 mkdir -p "$DIST_DIR"
 cp "$BIN_DIR/assay" "$DIST_DIR/$BIN_NAME"
+if [ "$(uname -s)" = "Darwin" ]; then
+    # swift-index-store links against the selected Xcode toolchain's IndexStore.
+    INDEX_STORE="$(xcode-select -p)/Toolchains/XcodeDefault.xctoolchain/usr/lib/libIndexStore.dylib"
+    COMPATIBILITY_SPAN="$(swiftc -print-target-info | python3 -c '
+import json, os, sys
+paths = json.load(sys.stdin)["paths"]["runtimeLibraryPaths"]
+for directory in paths:
+    path = os.path.join(directory, "libswiftCompatibilitySpan.dylib")
+    if os.path.isfile(path):
+        print(path)
+        break
+else:
+    sys.exit("Could not find libswiftCompatibilitySpan.dylib in the Swift runtime library paths")
+')"
+    for lib in "$INDEX_STORE" "$COMPATIBILITY_SPAN"; do
+        if [ ! -f "$lib" ]; then
+            echo "Required release library not found: $lib" >&2
+            exit 1
+        fi
+        if [ -n "$usage_arch" ]; then
+            lipo -verify_arch "$usage_arch" "$lib"
+        fi
+        cp "$lib" "$DIST_DIR/"
+    done
+fi
 ls "$DIST_DIR"
 '''
 
