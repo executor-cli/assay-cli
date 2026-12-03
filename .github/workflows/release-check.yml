@@ -1,0 +1,36 @@
+name: Release Check
+
+# The release build (mise build-release) differs from CI's debug build: cross-arch, packaged dylibs.
+# Run it on PRs that can break it, so a broken release is caught before a tag is cut.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - mise.toml
+      - Package.swift
+      - Package.resolved
+      - .github/workflows/release-binaries.yml
+      - .github/workflows/release-check.yml
+
+jobs:
+  macos:
+    name: Release build ${{ matrix.target }}
+    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: darwin-arm64, args: "--arch arm64" }
+          - { target: darwin-amd64, args: "--arch x86_64" }
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: amine2233/ci-shared/actions/mise-run@main
+        with:
+          tasks: build-release ${{ matrix.args }}
+          cache: "false"
+
+      - name: Verify macOS release libraries
+        run: mise run verify-release
