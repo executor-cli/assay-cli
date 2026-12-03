@@ -77,12 +77,31 @@ else:
             exit 1
         fi
         if [ -n "$usage_arch" ]; then
-            lipo -verify_arch "$usage_arch" "$lib"
+            lipo "$lib" -verify_arch "$usage_arch"
         fi
         cp "$lib" "$DIST_DIR/"
     done
 fi
 ls "$DIST_DIR"
+'''
+
+[tasks.verify-release]
+description = "Smoke-test the macOS release binary in .build/dist against its packaged libraries"
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+DIST_DIR="$PWD/.build/dist"
+otool -L "$DIST_DIR/$BIN_NAME" "$DIST_DIR/libIndexStore.dylib" "$DIST_DIR/libswiftCompatibilitySpan.dylib"
+LOG=".build/release-smoke.log"
+if ! DYLD_PRINT_LIBRARIES=1 "$DIST_DIR/$BIN_NAME" --help > "$LOG" 2>&1; then
+    cat "$LOG"
+    exit 1
+fi
+if ! grep -F "$DIST_DIR/libIndexStore.dylib" "$LOG"; then
+    echo "$BIN_NAME did not load the packaged libIndexStore.dylib" >&2
+    cat "$LOG"
+    exit 1
+fi
 '''
 
 [tasks.release]

@@ -60,18 +60,7 @@ jobs:
 
       - name: Verify macOS release libraries
         if: startsWith(matrix.target, 'darwin-')
-        run: |
-          set -euo pipefail
-          otool -L .build/dist/assay .build/dist/libIndexStore.dylib .build/dist/libswiftCompatibilitySpan.dylib
-          if ! DYLD_PRINT_LIBRARIES=1 "$PWD/.build/dist/assay" --help > .build/release-smoke.log 2>&1; then
-            cat .build/release-smoke.log
-            exit 1
-          fi
-          if ! grep -F "$PWD/.build/dist/libIndexStore.dylib" .build/release-smoke.log; then
-            echo "assay did not load the packaged libIndexStore.dylib" >&2
-            cat .build/release-smoke.log
-            exit 1
-          fi
+        run: mise run verify-release
 
       - name: Package and upload
         env:
