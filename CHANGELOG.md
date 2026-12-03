@@ -1,3 +1,12 @@
+# [1.3.2](https://github.com/executor-cli/assay-cli/compare/1.3.1...1.3.2) (2026-12-03)
+
+
+## Bug Fixes
+
+
+* fix lipo -verify_arch in the macOS release build (#28) ([3e38e05](https://github.com/executor-cli/assay-cli/commit/3e38e05ff5be25d6264ecb6f04019fefb4b73920))
+
+
 # [1.3.1](https://github.com/executor-cli/assay-cli/compare/1.3.0...1.3.1) (2026-12-02)
 
 
